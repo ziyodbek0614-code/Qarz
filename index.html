@@ -3,139 +3,232 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QARZ | Boshqaruv tizimi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QARZ PRO</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080e1b;--panel:#111b2d;--panel2:#17243a;--line:#253650;--blue:#38bdf8;--green:#4ade80;--muted:#8da1bb;--white:#edf5ff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#0b1120;color:#e5e7eb}
-.sidebar{position:fixed;width:230px;height:100vh;background:#111a2d;padding:25px}
-.logo{font-size:30px;font-weight:bold;color:#38bdf8;margin-bottom:40px}
-.logo span{color:#22c55e}
-.menu button{display:block;width:100%;padding:15px;margin:8px 0;background:transparent;color:#aab8cc;border:0;text-align:left;cursor:pointer;border-radius:8px}
-.menu button:hover,.menu button.active{background:#1d304b;color:#38bdf8}
-main{margin-left:230px;padding:30px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-h1{font-size:28px}
-.sub{color:#8998ae;margin-top:8px}
-.primary{background:#0ea5e9;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
-.card,.section{background:#151f33;border:1px solid #27364f;padding:22px;border-radius:13px}
-.card small{color:#9baac0}
-.amount{font-size:25px;font-weight:bold;margin-top:13px}
-.blue{color:#38bdf8}.green{color:#4ade80}.orange{color:#fb923c}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-input{background:#0d1729;border:1px solid #34445e;color:white;padding:12px;border-radius:8px;width:100%;margin:8px 0 15px}
+body{font-family:Inter,Arial;background:var(--bg);color:var(--white);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d1628;border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0;z-index:4}
+.logo{font-size:29px;font-weight:800;letter-spacing:2px;color:white;padding:5px 12px 35px}
+.logo span{color:var(--blue)}
+.nav-label{font-size:10px;color:#60738f;letter-spacing:2px;padding:12px}
+.nav button{width:100%;border:0;background:transparent;color:#9badc5;text-align:left;padding:14px;border-radius:10px;margin:3px 0;display:flex;gap:12px;align-items:center;font-size:14px}
+.nav button:hover,.nav button.active{background:#1b3451;color:var(--blue)}
+.sidebar-bottom{position:absolute;bottom:25px;left:20px;color:#657991;font-size:12px}
+main{margin-left:245px;padding:30px;width:calc(100% - 245px);max-width:1600px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+h1{font-size:26px;font-weight:800}
+.subtitle{font-size:12px;color:var(--muted);margin-top:7px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:11px 15px;border-radius:9px;font-weight:600;font-size:13px}
+.btn:hover{filter:brightness(1.2)}
+.btn-primary{background:linear-gradient(120deg,#0284c7,#2563eb);border:0;color:white}
+.btn-green{background:#14532d;color:#bbf7d0;border:1px solid #166534}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card,.panel{background:linear-gradient(145deg,#142137,#101a2b);border:1px solid var(--line);border-radius:15px;padding:20px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#193b5a;color:var(--blue);font-size:19px}
+.stat-value{font-size:23px;font-weight:800;margin-top:18px;word-break:break-word}
+.blue{color:var(--blue)}.green{color:var(--green)}.orange{color:#fbad55}
+.stat-foot{font-size:11px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px;margin-bottom:18px}
+.panel-title{font-size:15px;font-weight:700}
+.panel-sub{color:var(--muted);font-size:11px;margin-top:6px}
+.chart{height:190px;margin-top:20px;display:flex;align-items:end;gap:12px;border-bottom:1px solid var(--line);padding:0 5px}
+.bar-group{height:100%;flex:1;display:flex;align-items:end;gap:4px;position:relative}
+.bar{flex:1;border-radius:5px 5px 0 0;min-height:3px;background:linear-gradient(0deg,#0878bc,#38bdf8);transition:height .3s}
+.bar.paidbar{background:linear-gradient(0deg,#15803d,#4ade80)}
+.chart-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;margin-top:9px}
+.legend{display:flex;gap:17px;margin-top:15px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.progress-wrap{margin-top:25px}
+.progress{height:11px;background:#26364e;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#0ea5e9,#4ade80);border-radius:20px}
+.progress-info{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.quick button{background:#192b43;border:1px solid #2d4564;color:#d9eaff;border-radius:10px;padding:15px;font-size:12px}
+.quick button:hover{border-color:var(--blue)}
+.page{display:none}.page.active{display:block}
+.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:20px 0}
+.field{background:#0b1526;border:1px solid #2c405c;color:white;padding:11px 13px;border-radius:9px;outline:none;width:100%;min-width:0}
+.field:focus{border-color:var(--blue)}
 .search{max-width:280px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #29364b;font-size:14px}
-th{color:#8da0b9}
-.status{color:#fb923c;background:#422d1b;padding:6px 9px;border-radius:20px}
-.paid{color:#4ade80;background:#153b2d}
-.actions button{padding:7px;border:0;border-radius:6px;margin:2px;cursor:pointer}
-.pay{background:#164e63;color:#67e8f9}
-.del{background:#48202a;color:#fca5a5}
-.page{display:none}.page.active{display:block}
-.empty{text-align:center;padding:25px;color:#8291a8}
-.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#172238;padding:25px;border-radius:14px;width:100%;max-width:430px}
-.modal-box h2{margin-bottom:20px}
-.modal-actions{display:flex;gap:10px}
-.secondary{background:#334155;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer}
-@media(max-width:750px){
-.sidebar{position:static;width:100%;height:auto;padding:15px}
-.logo{margin-bottom:12px}
-.menu{display:flex;overflow-x:auto}
-.menu button{white-space:nowrap;width:auto}
-main{margin:0;padding:15px}
-.stats{grid-template-columns:1fr}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #26364d;font-size:12px}
+th{color:#8298b5;font-weight:500}
+td{color:#dce8f7}
+.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:10px;background:#422d1b;color:#fdba74}
+.status.done{background:#143a2a;color:#86efac}
+.avatar{width:31px;height:31px;display:inline-grid;place-items:center;background:#183b5c;color:#7dd3fc;border-radius:9px;margin-right:8px;font-weight:700}
+.table-action{border:0;padding:7px 9px;border-radius:7px;font-size:11px;margin:2px}
+.pay{background:#12465b;color:#67e8f9}.detail{background:#273b59;color:#bfdbfe}.delete{background:#4b202b;color:#fecaca}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#142137;border:1px solid #344967;padding:25px;border-radius:16px;width:100%;max-width:450px;max-height:90vh;overflow:auto}
+.modal-box h2{margin-bottom:20px;font-size:20px}
+.form-label{font-size:12px;color:#9bb0ca;display:block;margin:12px 0 6px}
+.modal-actions{display:flex;gap:9px;margin-top:20px}
+.modal-actions button{flex:1}
+.profile-top{display:flex;align-items:center;gap:15px;margin:20px 0}
+.big-avatar{width:60px;height:60px;border-radius:17px;background:#1d4266;display:grid;place-items:center;font-size:24px;color:#7dd3fc;font-weight:800}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.profile-grid .card{padding:14px}
+.profile-grid strong{display:block;font-size:16px;margin-top:10px}
+.profile-grid small{color:var(--muted);font-size:10px}
+.notice{font-size:11px;color:#8195ae;line-height:1.6;margin-top:18px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+.sidebar{width:100%;height:auto;position:relative;padding:10px}
+.layout{display:block}
+.logo{padding:5px 8px 12px}
+.nav-label,.sidebar-bottom{display:none}
+.nav{display:flex;overflow-x:auto}
+.nav button{white-space:nowrap;width:auto;padding:10px;font-size:12px}
+main{margin:0;width:100%;padding:17px}
 header{align-items:flex-start;flex-direction:column}
+.stats{grid-template-columns:1fr 1fr;gap:9px}
+.card{padding:14px}
+.stat-value{font-size:17px}
+.profile-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-
+<div class="layout">
 <aside class="sidebar">
-<div class="logo">QARZ<span>.</span></div>
-<nav class="menu">
-<button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
-<button onclick="showPage('customers',this)">♙ Mijozlar</button>
-<button onclick="showPage('payments',this)">↗ To‘lovlar</button>
-</nav>
+ <div class="logo">QARZ<span>.</span></div>
+ <div class="nav-label">ASOSIY MENYU</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard" onclick="go('dashboard',this)">▦ Dashboard</button>
+  <button data-page="customers" onclick="go('customers',this)">♙ Mijozlar</button>
+  <button data-page="payments" onclick="go('payments',this)">↗ To‘lovlar</button>
+  <button data-page="reports" onclick="go('reports',this)">▤ Hisobot</button>
+ </nav>
+ <div class="sidebar-bottom">QARZ PRO · VERSION 2.0</div>
 </aside>
 
 <main>
 <header>
-<div>
-<h1 id="pageTitle">Dashboard</h1>
-<p class="sub">QARZ — qarzlarni boshqarish tizimi</p>
-</div>
-<button class="primary" onclick="openModal()">+ Qarz qo‘shish</button>
+ <div><h1 id="pageTitle">Dashboard</h1><p class="subtitle">Moliyaviy boshqaruv markazi</p></div>
+ <div class="actions">
+  <button class="btn" onclick="exportCSV()">↓ Excel / CSV</button>
+  <button class="btn btn-primary" onclick="openDebt()">＋ Yangi qarz</button>
+ </div>
 </header>
 
 <section id="dashboard" class="page active">
-<div class="stats">
-<div class="card"><small>Jami qarz</small><div class="amount blue" id="totalDebt">0 so‘m</div></div>
-<div class="card"><small>Qaytarilgan pul</small><div class="amount green" id="totalPaid">0 so‘m</div></div>
-<div class="card"><small>Qarzdorlar soni</small><div class="amount orange" id="customerCount">0</div></div>
-</div>
-<div class="section">
-<div class="section-head"><h3>Oxirgi qarzlar</h3></div>
-<div class="table-wrap"><table>
-<thead><tr><th>Ism</th><th>Telefon</th><th>Qarz</th><th>Qoldiq</th><th>Holat</th></tr></thead>
-<tbody id="dashboardRows"></tbody>
-</table></div>
-</div>
+ <div class="stats">
+  <div class="card"><div class="stat-top">JAMI QARZ <span class="stat-icon">◈</span></div><div class="stat-value blue" id="sDebt">0</div><div class="stat-foot">Qaytarilishi kerak</div></div>
+  <div class="card"><div class="stat-top">QAYTARILGAN <span class="stat-icon">↗</span></div><div class="stat-value green" id="sPaid">0</div><div class="stat-foot">Jami qabul qilingan</div></div>
+  <div class="card"><div class="stat-top">MIJOZLAR <span class="stat-icon">♙</span></div><div class="stat-value" id="sPeople">0</div><div class="stat-foot">Qarzdor mijozlar</div></div>
+  <div class="card"><div class="stat-top">MUDDATI O‘TGAN <span class="stat-icon">◷</span></div><div class="stat-value orange" id="sLate">0</div><div class="stat-foot">Muddati kelgan qarzlar</div></div>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <div class="panel-title">Moliyaviy ko‘rsatkichlar</div>
+   <div class="panel-sub">So‘nggi 7 kun ichidagi to‘lovlar</div>
+   <div class="chart" id="chart"></div>
+   <div class="chart-labels"><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span></div>
+   <div class="legend"><span><i class="dot" style="background:#38bdf8"></i>Qarz</span><span><i class="dot" style="background:#4ade80"></i>To‘lov</span></div>
+  </div>
+  <div class="panel">
+   <div class="panel-title">Qarz holati</div>
+   <div class="panel-sub">Jami qarzlarning qaytarilish darajasi</div>
+   <div class="progress-wrap">
+    <div class="progress-info"><span>Qaytarilgan</span><strong id="progressText">0%</strong></div>
+    <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+    <div class="progress-info"><span>Qaytarilgan pul</span><strong id="progressPaid">0</strong></div>
+    <div class="progress-info" style="margin-top:12px"><span>Qolgan qarz</span><strong id="progressDebt">0</strong></div>
+   </div>
+   <div class="quick">
+    <button onclick="openDebt()">＋ Qarz qo‘shish</button>
+    <button onclick="go('customers')">♙ Mijozlar</button>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panel-title">So‘nggi qarzlar</div>
+  <div class="panel-sub">Eng oxirgi qo‘shilgan mijozlar</div>
+  <div class="table-wrap" style="margin-top:15px"><table>
+   <thead><tr><th>MIJOZ</th><th>TELEFON</th><th>QARZ</th><th>QOLDIQ</th><th>HOLAT</th></tr></thead>
+   <tbody id="recentRows"></tbody>
+  </table></div>
+ </div>
 </section>
 
 <section id="customers" class="page">
-<div class="section">
-<div class="section-head">
-<h3>Mijozlar ro‘yxati</h3>
-<input class="search" id="search" placeholder="Qidirish..." oninput="render()">
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Ism</th><th>Telefon</th><th>Qarz</th><th>To‘langan</th><th>Qoldiq</th><th>Muddat</th><th>Amallar</th></tr></thead>
-<tbody id="customerRows"></tbody>
-</table></div>
-</div>
+ <div class="panel">
+  <div class="panel-title">Barcha mijozlar</div>
+  <div class="toolbar">
+   <input class="field search" id="search" placeholder="Ism yoki telefon..." oninput="renderCustomers()">
+   <select class="field" id="filter" style="max-width:180px" onchange="renderCustomers()">
+    <option value="all">Barchasi</option><option value="debt">Qarzdorlar</option><option value="done">To‘langanlar</option><option value="late">Muddati o‘tgan</option>
+   </select>
+   <button class="btn btn-primary" onclick="openDebt()">＋ Qo‘shish</button>
+  </div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>MIJOZ</th><th>TELEFON</th><th>QARZ</th><th>TO‘LANGAN</th><th>QOLDIQ</th><th>MUDDAT</th><th>AMAL</th></tr></thead>
+   <tbody id="customerRows"></tbody>
+  </table></div>
+ </div>
 </section>
 
 <section id="payments" class="page">
-<div class="section">
-<h3 style="margin-bottom:20px">To‘lovlar tarixi</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Mijoz</th><th>To‘lov</th><th>Sana</th></tr></thead>
-<tbody id="paymentRows"></tbody>
-</table></div>
-</div>
+ <div class="panel">
+  <div class="panel-title">To‘lovlar tarixi</div>
+  <div class="panel-sub">Qabul qilingan barcha to‘lovlar</div>
+  <div class="table-wrap" style="margin-top:20px"><table>
+   <thead><tr><th>MIJOZ</th><th>SUMMA</th><th>SANA</th><th>VAQT</th></tr></thead>
+   <tbody id="paymentRows"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <div class="stats">
+  <div class="card"><small>Jami berilgan qarz</small><div class="stat-value blue" id="rTotal">0</div></div>
+  <div class="card"><small>Jami to‘lov</small><div class="stat-value green" id="rPaid">0</div></div>
+  <div class="card"><small>Qolgan qarz</small><div class="stat-value orange" id="rRemain">0</div></div>
+  <div class="card"><small>To‘lovlar soni</small><div class="stat-value" id="rCount">0</div></div>
+ </div>
+ <div class="panel">
+  <div class="panel-title">Hisobotni yuklab olish</div>
+  <p class="notice">Mijozlar va qarzlar ro‘yxatini CSV formatida yuklab olishingiz mumkin. Uni Excel dasturida ochish mumkin.</p>
+  <button class="btn btn-primary" style="margin-top:18px" onclick="exportCSV()">↓ Hisobotni yuklab olish</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="panel">
+  <button class="btn" onclick="go('customers')">← Mijozlarga qaytish</button>
+  <div id="profileContent"></div>
+ </div>
 </section>
 </main>
-
-<div class="modal" id="modal">
-<div class="modal-box">
-<h2>Yangi qarz qo‘shish</h2>
-<label>Mijoz ismi</label><input id="name" placeholder="Masalan: Ali">
-<label>Telefon</label><input id="phone" placeholder="+998">
-<label>Qarz miqdori (so‘m)</label><input id="amount" type="number" min="1" placeholder="500000">
-<label>Qaytarish muddati</label><input id="date" type="date">
-<div class="modal-actions">
-<button class="primary" style="flex:1" onclick="addDebt()">Saqlash</button>
-<button class="secondary" onclick="closeModal()">Bekor qilish</button>
 </div>
+
+<div class="modal" id="debtModal">
+<div class="modal-box">
+<h2>＋ Yangi qarz</h2>
+<label class="form-label">Mijozning ismi</label><input class="field" id="name" placeholder="Masalan: Ali Valiyev">
+<label class="form-label">Telefon raqami</label><input class="field" id="phone" placeholder="+998 90 123 45 67">
+<label class="form-label">Qarz summasi (so‘m)</label><input class="field" id="amount" type="number" min="1" placeholder="500000">
+<label class="form-label">Qaytarish muddati</label><input class="field" id="date" type="date">
+<div class="modal-actions"><button class="btn btn-primary" onclick="addDebt()">Saqlash</button><button class="btn" onclick="closeModal('debtModal')">Bekor qilish</button></div>
 </div>
 </div>
 
-<div class="modal" id="paymentModal">
+<div class="modal" id="payModal">
 <div class="modal-box">
-<h2>To‘lov qabul qilish</h2>
-<p id="paymentCustomer" class="sub"></p>
-<label>To‘lov miqdori</label>
-<input id="paymentAmount" type="number" min="1" placeholder="100000">
-<div class="modal-actions">
-<button class="primary" style="flex:1" onclick="addPayment()">Saqlash</button>
-<button class="secondary" onclick="closePayment()">Bekor qilish</button>
-</div>
+<h2>To‘lov qabul qilish</h2><p class="subtitle" id="payInfo"></p>
+<label class="form-label">To‘lov summasi</label><input class="field" id="payAmount" type="number" min="1" placeholder="100000">
+<div class="modal-actions"><button class="btn btn-green" onclick="addPayment()">To‘lovni saqlash</button><button class="btn" onclick="closeModal('payModal')">Bekor qilish</button></div>
 </div>
 </div>
 
@@ -144,95 +237,148 @@ let debts=JSON.parse(localStorage.getItem('qarzData')||'[]');
 let payments=JSON.parse(localStorage.getItem('qarzPayments')||'[]');
 let selectedId=null;
 
-const money=n=>Number(n).toLocaleString('uz-UZ')+' so‘m';
-const remaining=d=>Math.max(0,d.amount-d.paid);
+const money=n=>Number(n||0).toLocaleString('uz-UZ')+' so‘m';
+const remain=d=>Math.max(0,Number(d.amount)-Number(d.paid||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const late=d=>d.date&&remain(d)>0&&new Date(d.date+'T23:59:59')<new Date();
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){
+ localStorage.setItem('qarzData',JSON.stringify(debts));
+ localStorage.setItem('qarzPayments',JSON.stringify(payments));
+ render();
 }
-
-function save(){
-localStorage.setItem('qarzData',JSON.stringify(debts));
-localStorage.setItem('qarzPayments',JSON.stringify(payments));
-render();
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const names={dashboard:'Dashboard',customers:'Mijozlar',payments:'To‘lovlar tarixi',reports:'Hisobot',profile:'Mijoz profili'};
+ document.getElementById('pageTitle').textContent=names[id]||id;
 }
-
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-document.getElementById('pageTitle').textContent=id==='dashboard'?'Dashboard':id==='customers'?'Mijozlar':'To‘lovlar';
-render();
-}
-
-function openModal(){document.getElementById('modal').style.display='flex'}
-function closeModal(){document.getElementById('modal').style.display='none'}
-
+function openDebt(){document.getElementById('debtModal').style.display='flex'}
+function closeModal(id){document.getElementById(id).style.display='none'}
 function addDebt(){
-let name=document.getElementById('name').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let amount=Number(document.getElementById('amount').value);
-let date=document.getElementById('date').value;
-if(!name||amount<=0){alert('Ism va qarz miqdorini kiriting');return}
-debts.unshift({id:Date.now(),name,phone,amount,paid:0,date});
-['name','phone','amount','date'].forEach(x=>document.getElementById(x).value='');
-closeModal();save();
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const amount=Number(document.getElementById('amount').value);
+ const date=document.getElementById('date').value;
+ if(!name||!Number.isFinite(amount)||amount<=0){alert('Ism va to‘g‘ri qarz summasini kiriting.');return}
+ debts.unshift({id:Date.now(),name,phone,amount,paid:0,date});
+ ['name','phone','amount','date'].forEach(x=>document.getElementById(x).value='');
+ closeModal('debtModal');persist();
 }
-
-function openPayment(id){
-selectedId=id;
-let d=debts.find(x=>x.id===id);
-document.getElementById('paymentCustomer').textContent=d.name+' | Qoldiq: '+money(remaining(d));
-document.getElementById('paymentAmount').value='';
-document.getElementById('paymentModal').style.display='flex';
+function openPay(id){
+ const d=debts.find(x=>x.id===id);if(!d)return;
+ selectedId=id;
+ document.getElementById('payInfo').textContent=d.name+' · Qoldiq: '+money(remain(d));
+ document.getElementById('payAmount').value='';
+ document.getElementById('payModal').style.display='flex';
 }
-function closePayment(){document.getElementById('paymentModal').style.display='none'}
-
 function addPayment(){
-let d=debts.find(x=>x.id===selectedId);
-let amount=Number(document.getElementById('paymentAmount').value);
-if(!d||amount<=0){alert('To‘g‘ri summani kiriting');return}
-if(amount>remaining(d)){alert('To‘lov qolgan qarzdan ko‘p');return}
-d.paid+=amount;
-payments.unshift({name:d.name,amount,date:new Date().toLocaleDateString('uz-UZ')});
-closePayment();save();
+ const d=debts.find(x=>x.id===selectedId),n=Number(document.getElementById('payAmount').value);
+ if(!d||!Number.isFinite(n)||n<=0){alert('To‘g‘ri summa kiriting.');return}
+ if(n>remain(d)){alert('To‘lov qolgan qarzdan oshmasligi kerak.');return}
+ d.paid=Number(d.paid||0)+n;
+ payments.unshift({name:d.name,amount:n,date:new Date().toLocaleDateString('uz-UZ'),time:new Date().toLocaleTimeString('uz-UZ')});
+ closeModal('payModal');persist();
 }
-
-function deleteDebt(id){
-if(confirm('Qarzni o‘chirmoqchimisiz?')){
-debts=debts.filter(d=>d.id!==id);
-save();
+function removeDebt(id){
+ if(!confirm('Ushbu mijoz qarzini va unga tegishli tarixni o‘chirasizmi?'))return;
+ const d=debts.find(x=>x.id===id);
+ debts=debts.filter(x=>x.id!==id);
+ if(d)payments=payments.filter(p=>p.name!==d.name);
+ persist();
 }
+function profile(id){
+ const d=debts.find(x=>x.id===id);if(!d)return;
+ go('profile');
+ const history=payments.filter(p=>p.name===d.name);
+ document.getElementById('profileContent').innerHTML=`
+ <div class="profile-top"><div class="big-avatar">${esc(d.name.charAt(0).toUpperCase())}</div><div><h2>${esc(d.name)}</h2><p class="subtitle">${esc(d.phone||'Telefon ko‘rsatilmagan')}</p></div></div>
+ <div class="profile-grid">
+ <div class="card"><small>Jami qarz</small><strong class="blue">${money(d.amount)}</strong></div>
+ <div class="card"><small>To‘langan</small><strong class="green">${money(d.paid)}</strong></div>
+ <div class="card"><small>Qoldiq</small><strong class="orange">${money(remain(d))}</strong></div>
+ </div>
+ <p class="subtitle">Qaytarish muddati: ${esc(d.date||'Belgilanmagan')}</p>
+ <div class="actions" style="margin:20px 0">
+ ${remain(d)>0?`<button class="btn btn-green" onclick="openPay(${d.id})">＋ To‘lov qabul qilish</button>`:''}
+ <button class="btn" onclick="printReceipt(${d.id})">▤ Chek chiqarish</button>
+ </div>
+ <h3 style="margin:20px 0">To‘lovlar tarixi</h3>
+ <div class="table-wrap"><table><thead><tr><th>SANA</th><th>SUMMA</th></tr></thead><tbody>
+ ${history.map(p=>`<tr><td>${esc(p.date)} ${esc(p.time||'')}</td><td class="green">${money(p.amount)}</td></tr>`).join('')||'<tr><td colspan="2" class="empty">To‘lovlar yo‘q</td></tr>'}
+ </tbody></table></div>`;
 }
-
+function renderCustomers(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const f=document.getElementById('filter')?.value||'all';
+ const list=debts.filter(d=>{
+ const match=(d.name+' '+(d.phone||'')).toLowerCase().includes(q);
+ return match&&(f==='all'||(f==='debt'&&remain(d)>0)||(f==='done'&&remain(d)===0)||(f==='late'&&late(d)));
+ });
+ document.getElementById('customerRows').innerHTML=list.map(d=>`
+ <tr><td><span class="avatar">${esc(d.name[0].toUpperCase())}</span>${esc(d.name)}</td>
+ <td>${esc(d.phone||'—')}</td><td>${money(d.amount)}</td><td class="green">${money(d.paid)}</td>
+ <td class="orange">${money(remain(d))}</td><td>${esc(d.date||'—')}</td>
+ <td><button class="table-action detail" onclick="profile(${d.id})">Profil</button>
+ ${remain(d)>0?`<button class="table-action pay" onclick="openPay(${d.id})">To‘lov</button>`:''}
+ <button class="table-action delete" onclick="removeDebt(${d.id})">O‘chirish</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Mijoz topilmadi</td></tr>';
+}
 function render(){
-let total=debts.reduce((s,d)=>s+remaining(d),0);
-let paid=debts.reduce((s,d)=>s+d.paid,0);
-document.getElementById('totalDebt').textContent=money(total);
-document.getElementById('totalPaid').textContent=money(paid);
-document.getElementById('customerCount').textContent=debts.filter(d=>remaining(d)>0).length;
+ const total=debts.reduce((s,d)=>s+Number(d.amount),0);
+ const paid=debts.reduce((s,d)=>s+Number(d.paid||0),0);
+ const debt=total-paid;
+ document.getElementById('sDebt').textContent=money(debt);
+ document.getElementById('sPaid').textContent=money(paid);
+ document.getElementById('sPeople').textContent=debts.filter(d=>remain(d)>0).length;
+ document.getElementById('sLate').textContent=debts.filter(late).length;
+ document.getElementById('rTotal').textContent=money(total);
+ document.getElementById('rPaid').textContent=money(paid);
+ document.getElementById('rRemain').textContent=money(debt);
+ document.getElementById('rCount').textContent=payments.length;
+ const pct=total?Math.round(paid/total*100):0;
+ document.getElementById('progressText').textContent=pct+'%';
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressPaid').textContent=money(paid);
+ document.getElementById('progressDebt').textContent=money(debt);
 
-document.getElementById('dashboardRows').innerHTML=
-debts.slice(0,5).map(d=>`<tr>
-<td>${safe(d.name)}</td><td>${safe(d.phone||'—')}</td>
-<td>${money(d.amount)}</td><td>${money(remaining(d))}</td>
-<td><span class="status ${remaining(d)===0?'paid':''}">${remaining(d)===0?'To‘langan':'Qarzdor'}</span></td>
-</tr>`).join('')||'<tr><td colspan="5" class="empty">Hozircha qarz yo‘q</td></tr>';
+ document.getElementById('recentRows').innerHTML=debts.slice(0,5).map(d=>`
+ <tr><td>${esc(d.name)}</td><td>${esc(d.phone||'—')}</td><td>${money(d.amount)}</td><td>${money(remain(d))}</td>
+ <td><span class="status ${remain(d)===0?'done':''}">${remain(d)===0?'To‘langan':late(d)?'Muddati o‘tgan':'Qarzdor'}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Hozircha qarzlar yo‘q</td></tr>';
 
-let q=(document.getElementById('search')?.value||'').toLowerCase();
-document.getElementById('customerRows').innerHTML=
-debts.filter(d=>d.name.toLowerCase().includes(q)).map(d=>`<tr>
-<td>${safe(d.name)}</td><td>${safe(d.phone||'—')}</td>
-<td>${money(d.amount)}</td><td class="green">${money(d.paid)}</td>
-<td class="orange">${money(remaining(d))}</td><td>${safe(d.date||'—')}</td>
-<td class="actions">
-${remaining(d)>0?`<button class="pay" onclick="openPayment(${d.id})">To‘lov</button>`:''}
-<button class="del" onclick="deleteDebt(${d.id})">O‘chirish</button>
-</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Mijoz topilmadi</td></tr>';
+ document.getElementById('paymentRows').innerHTML=payments.map(p=>`
+ <tr><td>${esc(p.name)}</td><td class="green">${money(p.amount)}</td><td>${esc(p.date)}</td><td>${esc(p.time||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">To‘lovlar yo‘q</td></tr>';
 
-document.getElementById('paymentRows').innerHTML=
-payments.map(p=>`<tr><td>${safe(p.name)}</td><td class="green">${money(p.amount)}</td><td>${safe(p.date)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">To‘lovlar yo‘q</td></tr>';
+ renderCustomers();
+ drawChart();
+}
+function drawChart(){
+ const labels=[];
+ for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);labels.push(d)}
+ const sums=labels.map(day=>payments.filter(p=>{
+  const parts=(p.date||'').split('.');
+  if(parts.length!==3)return false;
+  const pd=new Date(+parts[2],+parts[1]-1,+parts[0]);
+  return pd.toDateString()===day.toDateString();
+ }).reduce((s,p)=>s+Number(p.amount),0));
+ const max=Math.max(1,...sums);
+ document.getElementById('chart').innerHTML=sums.map(v=>`
+ <div class="bar-group"><div class="bar paidbar" title="To‘lov: ${money(v)}" style="height:${Math.max(3,v/max*100)}%"></div></div>`).join('');
+}
+function printReceipt(id){
+ const d=debts.find(x=>x.id===id);if(!d)return;
+ const w=window.open('','_blank','width=600,height=700');
+ if(!w){alert('Chekni ochish uchun brauzerda popup oynalarga ruxsat bering.');return}
+ w.document.write(`<html><head><title>QARZ cheki</title><style>body{font:16px Arial;padding:35px;color:#111}h1{color:#087eaf}hr{margin:20px 0}p{margin:15px 0}.sum{font-size:22px;font-weight:bold}</style></head><body><h1>QARZ</h1><h2>MIJOZ CHEKI</h2><hr><p>Mijoz: ${esc(d.name)}</p><p>Telefon: ${esc(d.phone||'—')}</p><p>Jami qarz: <b>${money(d.amount)}</b></p><p>To‘langan: <b>${money(d.paid)}</b></p><p class="sum">Qolgan qarz: ${money(remain(d))}</p><p>Muddat: ${esc(d.date||'—')}</p><hr><p>Sana: ${new Date().toLocaleString('uz-UZ')}</p><p>QARZ boshqaruv tizimi</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+function exportCSV(){
+ const rows=[['Ism','Telefon','Jami qarz','To‘langan','Qoldiq','Muddat'],
+ ...debts.map(d=>[d.name,d.phone,d.amount,d.paid,remain(d),d.date])];
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='QARZ-hisobot.csv';a.click();URL.revokeObjectURL(a.href);
 }
 render();
 </script>
